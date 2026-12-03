@@ -93,6 +93,7 @@ Damit kann Claude Pull Requests öffnen und Checks abfragen.
     1. 🌐 https://github.com/cli/cli/releases/latest öffnen.
     2. Unten bei **Assets** die Datei `gh_…_macOS_universal.pkg` herunterladen.
     3. Doppelklick, durch den Installer klicken (er fragt nach deinem Mac-Passwort).
+       - **Warnung „Apple konnte nicht überprüfen, ob … frei von Schadsoftware ist“?** Das ist hier harmlos: Die Datei kommt aus dem offiziellen GitHub-Repo, GitHub lässt dieses Paket nur nicht von Apple prüfen. Auf **Fertig** klicken, dann **Systemeinstellungen → Datenschutz & Sicherheit**, ganz nach unten scrollen, bei der Datei **Dennoch öffnen** klicken und mit Passwort oder Touch ID bestätigen. (Der Knopf erscheint nur etwa eine Stunde nach dem Öffnungsversuch. Fehlt er, noch einmal doppelklicken.)
     4. 🖥 Terminal schließen und neu öffnen, dann `gh --version`.
 - [ ] 🖥 `gh auth login` und die Fragen mit Pfeiltasten und Enter beantworten:
   - *Where do you use GitHub?* → **GitHub.com**
