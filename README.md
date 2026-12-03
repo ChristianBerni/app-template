@@ -8,6 +8,8 @@ Starter für neue Web-Projekte mit Next.js, Supabase und Vercel und einem Entwic
 2. Klonen, `npm ci`, Claude Code im Ordner starten.
 3. `/kickoff Ich möchte … bauen` eingeben. Claude führt dich von dort weiter.
 
+**Schritt für Schritt zum Abhaken:** [`docs/WORKFLOW.md`](docs/WORKFLOW.md) sagt dir für jede Phase (neues Projekt, Feature, Release, Fehler beheben), was du in welchem Tool tust und welchen Befehl du aufrufst.
+
 ## Der Ablauf
 
 ```mermaid
@@ -45,6 +47,7 @@ flowchart LR
 | `.claude/hooks/guard.mjs` | Hook | blockiert Commits auf `main`, Force-Push, `.env`-Zugriff, Änderungen an ausgelieferten Migrationen |
 | `.github/workflows/` | CI | `ci.yml` und `e2e-preview.yml` für PRs, `release.yml` für `main` |
 | `scripts/check-specs.mjs` | Skript | prüft Specs und Testabdeckung, erzeugt `features/INDEX.md` |
+| `docs/WORKFLOW.md` | Checkliste | was du wann in welchem Tool tust |
 | `docs/setup.md` | Anleitung | Konten, Secrets, Umgebungen, Sperren |
 
 ## Umgebungen
