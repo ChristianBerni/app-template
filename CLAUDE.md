@@ -37,6 +37,7 @@ npm run db:new name  # neue Migration in supabase/migrations/
 - `docs/PRD.md` Produktziel, Nutzer, Feature-Liste, Rahmen
 - `docs/architecture.md` Seiten, Datenmodell, Auth, externe Dienste
 - `docs/decisions.md` technische Entscheidungen mit Begründung
+- `docs/WORKFLOW.md` Checkliste für den Nutzer: was wann in welchem Tool passiert
 - `docs/setup.md` Konten, Secrets, Umgebungen
 - `features/PROJ-X-name.md` eine Spec pro Feature, Status im Frontmatter
 - `features/INDEX.md` erzeugt, nie von Hand bearbeiten
