@@ -130,7 +130,10 @@ Dauer: ein Nachmittag beim ersten Mal. Ergebnis: eine leere App, die als Vorscha
 - [ ] Bei **Repository name** den Projektnamen eintragen (klein, mit Bindestrichen, z. B. `workflow-checkliste`).
 - [ ] **Private** wählen, dann **Create repository**.
   - **Geklappt, wenn:** du auf der Seite des neuen Repos landest und dort die Dateien des Templates siehst.
-- [ ] Optional, nur wenn Claude auch in der Cloud (claude.ai/code) am Repo arbeiten soll: die Claude GitHub App für das neue Repo freigeben (https://github.com/apps/claude/installations/select_target).
+- [ ] Claude GitHub App für das neue Repo freigeben, damit Claude auf claude.ai (z. B. im Projekt-Chat) das Repo lesen kann:
+  1. https://github.com/apps/claude/installations/select_target öffnen, dein Konto wählen.
+  2. Unter **Repository access** → **Select repositories** das neue Repo hinzufügen, **Save**.
+  - Nicht nötig für die Arbeit in VS Code, aber ohne diesen Schritt kann dir Claude auf claude.ai bei Fragen zum Projekt nicht in die Dateien schauen.
 
 ### 1b. Projekt auf den Mac holen
 
