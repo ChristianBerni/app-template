@@ -24,6 +24,7 @@ Zwei Projekte auf supabase.com, beide in derselben Region:
 - URL und Key stehen unter Project Settings → API.
 - Persönliches Access Token: Account → Access Tokens → neues Token.
 - Mit Login: unter Authentication → URL Configuration die Produktions-Domain als Site URL eintragen. Beim Staging-Projekt zusätzlich `http://localhost:3000/**` und `https://*-<vercel-team>.vercel.app/**` als Redirect URLs.
+- **Pooler-Host:** oben im Projekt auf **Connect** → Wert bei **host:** (Shared pooler). GitHub-Runner können kein IPv6, die direkte Datenbankadresse ist nur IPv6, deshalb laufen Migrationen in CI über den Pooler. Das kostenpflichtige „IPv4 add-on“ ist nicht nötig.
 - Kostenlose Projekte pausieren nach 7 Tagen ohne Zugriff. Für eine echte Produktion später auf den bezahlten Plan wechseln.
 
 Lokal in `.env.local` die Staging-Werte eintragen.
@@ -40,9 +41,10 @@ Lokal in `.env.local` die Staging-Werte eintragen.
    | `NEXT_PUBLIC_SUPABASE_URL` | Staging-URL | Prod-URL |
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Staging-Key | Prod-Key |
 
-4. **Bypass für Tests:** Settings → Deployment Protection → Protection Bypass for Automation → Secret erzeugen und kopieren. Die Previews bleiben für Fremde geschützt, die Tests in CI kommen durch.
-5. **Token für den Release-Workflow:** Account Settings → Tokens → neues Token mit Zugriff auf dieses Team.
-6. Optional eigene Domain: Settings → Domains.
+4. **Deployments an GitHub melden:** Settings → Git → **`deployment_status Events`** einschalten. Neue Projekte haben das aus. Ohne diese Meldung startet `e2e-preview` nie, und wegen des Branch-Schutzes lässt sich kein Pull Request mergen.
+5. **Bypass für Tests:** Settings → Deployment Protection → Protection Bypass for Automation → Secret erzeugen und kopieren. Die Previews bleiben für Fremde geschützt, die Tests in CI kommen durch.
+6. **Token für den Release-Workflow:** Account Settings → Tokens → neues Token mit Zugriff auf dieses Team.
+7. Optional eigene Domain: Settings → Domains.
 
 Hinweis: Vercel Hobby ist kostenlos, aber nur für nicht-kommerzielle Projekte erlaubt.
 
@@ -52,15 +54,17 @@ Unter Settings → Secrets and variables → Actions, oder per CLI (`gh secret s
 
 | Name | Art | Wert | Wofür |
 | --- | --- | --- | --- |
-| `VERCEL_TOKEN` | Secret | Token aus 3.5 | Release-Deployment |
+| `VERCEL_TOKEN` | Secret | Token aus 3.6 | Release-Deployment |
 | `VERCEL_ORG_ID` | Variable | `orgId` aus `.vercel/project.json` | Release-Deployment |
 | `VERCEL_PROJECT_ID` | Variable | `projectId` aus `.vercel/project.json` | Release-Deployment |
-| `VERCEL_AUTOMATION_BYPASS_SECRET` | Secret | Secret aus 3.4 | E2E gegen Previews |
+| `VERCEL_AUTOMATION_BYPASS_SECRET` | Secret | Secret aus 3.5 | E2E gegen Previews |
 | `PRODUCTION_URL` | Variable | z. B. `https://mein-projekt.vercel.app` | Smoke-Test nach dem Release |
 | `SUPABASE_ACCESS_TOKEN` | Secret | Access Token aus 2 | Migrationen |
 | `STAGING_PROJECT_REF` | Variable | Ref von staging | Migrationen in CI |
+| `STAGING_POOLER_HOST` | Variable | Host des Shared Pooler von staging (Connect → host, z. B. `aws-1-eu-west-1.pooler.supabase.com`) | Migrationen in CI über IPv4 |
 | `STAGING_DB_PASSWORD` | Secret | Passwort von staging | Migrationen in CI |
 | `PROD_PROJECT_REF` | Variable | Ref von prod | Release-Migration |
+| `PROD_POOLER_HOST` | Variable | Host des Shared Pooler von prod | Release-Migration über IPv4 |
 | `PROD_DB_PASSWORD` | Secret | Passwort von prod (als Secret der Umgebung `production`) | Release-Migration |
 | `E2E_USER_EMAIL`, `E2E_USER_PASSWORD` | Secret | Testkonto im Staging-Projekt | E2E-Tests mit Login |
 
