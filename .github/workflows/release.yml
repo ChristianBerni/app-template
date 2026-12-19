@@ -119,7 +119,8 @@ jobs:
 
   smoke:
     needs: deploy
-    if: needs.deploy.outputs.url != ''
+    # Ohne !cancelled() überspringt GitHub den Job, sobald "migrate" übersprungen wurde.
+    if: ${{ !cancelled() && needs.deploy.result == 'success' && needs.deploy.outputs.url != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -137,6 +138,7 @@ jobs:
 
   tag:
     needs: smoke
+    if: ${{ !cancelled() && needs.smoke.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
